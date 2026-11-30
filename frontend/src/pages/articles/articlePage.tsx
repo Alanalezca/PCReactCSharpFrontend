@@ -1,4 +1,5 @@
 import styles from './articlePage.module.css';
+import './articleHeadings.css';
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import DOMPurify from 'dompurify';
@@ -69,7 +70,7 @@ const ArticlePage = () => {
     return doc.body.innerHTML;
   };
 
-  const addAutoAnchorsFromArticleBox = (html: string): string => {
+  const prepareArticleBody = (html: string): string => {
     const parser = new DOMParser();
     const doc = parser.parseFromString(html, "text/html");
 
@@ -100,6 +101,17 @@ const ArticlePage = () => {
       if (matchingElement) {
         matchingElement.setAttribute("id", targetId);
       }
+    });
+
+    doc.body.querySelectorAll<HTMLElement>(
+      'p[style], li[style], :is(p, li) :is(span, a, strong, b, em, i)[style]'
+    ).forEach((element) => {
+      if (element.closest('.article-box, h1, h2, h3, h4, h5, h6')) return;
+
+      // Les styles de police collés dans l'éditeur priment sur la feuille de lecture.
+      element.style.removeProperty('font-size');
+      element.style.removeProperty('font-family');
+      element.style.removeProperty('line-height');
     });
 
     return doc.body.innerHTML;
@@ -193,10 +205,10 @@ const ArticlePage = () => {
     }
 
     const htmlWithFixedImages = rewriteHtmlImageUrls(article.contenu);
-    const htmlWithAnchors = addAutoAnchorsFromArticleBox(htmlWithFixedImages);
+    const preparedHtml = prepareArticleBody(htmlWithFixedImages);
 
     setSanitizedHtml(
-      DOMPurify.sanitize(htmlWithAnchors, {
+      DOMPurify.sanitize(preparedHtml, {
         ADD_TAGS: ["div"],
         ADD_ATTR: ["class", "id", "href", "style"],
       })

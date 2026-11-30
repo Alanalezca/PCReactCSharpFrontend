@@ -1,4 +1,5 @@
 import { Editor } from '@tinymce/tinymce-react';
+import articleHeadingsCss from './articleHeadings.css?inline';
 
 type TinyEditorProps = {
   value: string;
@@ -17,6 +18,7 @@ const TinyEditor = ({ value, onChange }: TinyEditorProps) => {
 
       skin_url: '/tinymce/skins/ui/oxide-dark',
       content_css: false,
+      body_class: 'blocArticleShow',
 
       plugins: 'lists link image table code preview',
       toolbar:
@@ -34,9 +36,7 @@ const TinyEditor = ({ value, onChange }: TinyEditorProps) => {
           padding: 15px;
         }
 
-        h1,h2,h3,h4,h5,h6 {
-          color: white;
-        }
+        ${articleHeadingsCss}
 
         a {
           color: #4ea1ff;

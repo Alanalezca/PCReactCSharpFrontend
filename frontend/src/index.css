@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..700;1,400..700&family=Roboto:wght@300;400;500;700&display=swap');
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
@@ -1022,17 +1022,6 @@ button.list-group-item:hover {
 a {
   color: var(--ColorA);
 }
-
-/* Bloc article : Début */
-
-.blocArticleShow h2,
-.blocArticleShow h3,
-.blocArticleShow h4,
-.blocArticleShow h5 {
-  color: white;
-}
-
-/* Bloc article : Fin */
 
 /* Border animé : debut */
 

@@ -1,0 +1,58 @@
+.blocArticleShow :is(h1, h2, h3, h4, h5, h6) {
+  color: white;
+}
+
+.blocArticleShow h3:not(.article-box, .article-box *) {
+  --heading-bevel: 1rem;
+  --heading-ornament: #c58d57;
+
+  position: relative;
+  isolation: isolate;
+  margin-block: 1.5em 0.65em;
+  padding: 0.95em 1.65rem;
+  color: #dda875;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 4rem;
+}
+
+.blocArticleShow h3:not(.article-box, .article-box *)::before,
+.blocArticleShow h3:not(.article-box, .article-box *)::after {
+  --heading-cut: var(--heading-bevel);
+
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(
+    var(--heading-cut) 0, calc(100% - var(--heading-cut)) 0,
+    100% var(--heading-cut), 100% calc(100% - var(--heading-cut)),
+    calc(100% - var(--heading-cut)) 100%, var(--heading-cut) 100%,
+    0 calc(100% - var(--heading-cut)), 0 var(--heading-cut)
+  );
+}
+
+.blocArticleShow h3:not(.article-box, .article-box *)::before {
+  background: linear-gradient(to right, #a66a3e, #e2b57d, #a66a3e);
+}
+
+.blocArticleShow h3:not(.article-box, .article-box *)::after {
+  --heading-cut: calc(var(--heading-bevel) - 0.5px);
+  --heading-line: linear-gradient(var(--heading-ornament), var(--heading-ornament));
+  --heading-diagonal: linear-gradient(
+    141deg,
+    transparent calc(50% - 0.5px),
+    var(--heading-ornament) calc(50% - 0.5px) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+
+  inset: 1px;
+  background:
+    var(--heading-line) left 1.7rem top 0.5rem / 3rem 1px no-repeat,
+    var(--heading-diagonal) left 0.5rem top 0.5rem / 1.25rem 1rem no-repeat,
+    var(--heading-line) right 1.7rem bottom 0.5rem / 3rem 1px no-repeat,
+    var(--heading-diagonal) right 0.5rem bottom 0.5rem / 1.25rem 1rem no-repeat,
+    linear-gradient(#303030, #222);
+}

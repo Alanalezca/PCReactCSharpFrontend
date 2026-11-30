@@ -56,6 +56,12 @@
 
 .articleInsered {
   color: var(--backgroundColorF);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.articleInsered :is(p, li):not(:global(.article-box), :global(.article-box) *) {
+  font-size: 1.125rem;
+  line-height: 1.7;
 }
 
 .articleInsered img {
